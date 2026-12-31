@@ -11,7 +11,7 @@ const cookieName = 'refreshToken';
 const cookieOptions = Object.freeze({
   httpOnly: true,
   secure: env.nodeEnv === 'production',
-  sameSite: 'strict',
+  sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
   path: '/api/v1/auth',
 });
 const maxAge = 7 * 24 * 60 * 60 * 1000;
