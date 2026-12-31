@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL || "/api";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 console.log("Downbot API URL:", API_URL);
 
@@ -31,7 +31,7 @@ export function getApiError(error) {
 
 export function createAuthApi({ getAccessToken, onSession, onExpired }) {
   const options = {
-    baseURL: `${API_URL}/v1/auth`,
+    baseURL: `${API_URL}/api/v1/auth`,
     withCredentials: true,
     timeout: 15000,
   };
